@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太阳系模拟动画</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #0a0a1a, #000000);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        svg {
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <svg viewBox="-500 -500 1000 1000" xmlns="http://www.w3.org/2000/svg">
+        <!-- 定义渐变和滤镜 -->
+        <defs>
+            <!-- 太阳光晕 -->
+            <radialGradient id="sunGradient" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" style="stop-color:#fff5d6;stop-opacity:1" />
+                <stop offset="30%" style="stop-color:#ffd700;stop-opacity:1" />
+                <stop offset="70%" style="stop-color:#ff8c00;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#ff4500;stop-opacity:1" />
+            </radialGradient>
+
+            <!-- 行星渐变 -->
+            <radialGradient id="mercuryGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#c4c4c4;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#6b6b6b;stop-opacity:1" />
+            </radialGradient>
+
+            <radialGradient id="venusGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#c4a35a;stop-opacity:1" />
+            </radialGradient>
+
+            <radialGradient id="earthGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#6b93d6;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#228b22;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#1a5276;stop-opacity:1" />
+            </radialGradient>
+
+            <radialGradient id="marsGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#8b0000;stop-opacity:1" />
+            </radialGradient>
+
+            <radialGradient id="jupiterGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#d4a574;stop-opacity:1" />
+                <stop offset="30%" style="stop-color:#a0826d;stop-opacity:1" />
+                <stop offset="60%" style="stop-color:#c4a574;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#8b7355;stop-opacity:1" />
+            </radialGradient>
+
+            <radialGradient id="saturnGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#f4d03f;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#b7950b;stop-opacity:1" />
+            </radialGradient>
+
+            <radialGradient id="uranusGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#7de3f4;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#3498db;stop-opacity:1" />
+            </radialGradient>
+
+            <radialGradient id="neptuneGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color:#5b7dff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#1a5276;stop-opacity:1" />
+            </radialGradient>
+
+            <!-- 发光滤镜 -->
+            <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+
+            <!-- 太阳光晕滤镜 -->
+            <filter id="sunGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="10" result="blur"/>
+                <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+        </defs>
+
+        <!-- 星空背景 -->
+        <g id="stars"></g>
+
+        <!-- 太阳 -->
+        <circle cx="0" cy="0" r="35" fill="url(#sunGradient)" filter="url(#sunGlow)" />
+
+        <!-- 水星轨道 -->
+        <circle cx="0" cy="0" r="60" fill="none" stroke="#444" stroke-width="0.5" opacity="0.5"/>
+        <g id="mercuryOrbit">
+            <circle cx="60" cy="0" r="6" fill="url(#mercuryGradient)" filter="url(#glow)">
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 0 0"
+                    to="360 0 0"
+                    dur="4s"
+                    repeatCount="indefinite"/>
+            </circle>
+        </g>
+
+        <!-- 金星轨道 -->
+        <circle cx="0" cy="0" r="85" fill="none" stroke="#444" stroke-width="0.5" opacity="0.5"/>
+        <g id="venusOrbit">
+            <circle cx="85" cy="0" r="9" fill="url(#venusGradient)" filter="url(#glow)">
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 0 0"
+                    to="360 0 0"
+                    dur="7s"
+                    repeatCount="indefinite"/>
+            </circle>
+        </g>
+
+        <!-- 地球轨道 -->
+        <circle cx="0" cy="0" r="115" fill="none" stroke="#444" stroke-width="0.5" opacity="0.5"/>
+        <g id="earthOrbit">
+            <circle cx="115" cy="0" r="10" fill="url(#earthGradient)" filter="url(#glow)">
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 0 0"
+                    to="360 0 0"
+                    dur="10s"
+                    repeatCount="indefinite"/>
+            </circle>
+            <!-- 月球 -->
+            <g>
+                <circle cx="125" cy="0" r="3" fill="#c0c0c0">
+                    <animateTransform
+                        attributeName="transform"
+                        type="rotate"
+                        from="0 115 0"
+                        to="360 115 0"
+                        dur="1s"
+                        repeatCount="indefinite"/>
+                </circle>
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 0 0"
+                    to="360 0 0"
+                    dur="10s"
+                    repeatCount="indefinite"/>
+            </g>
+        </g>
+
+        <!-- 火星轨道 -->
+        <circle cx="0" cy="0" r="150" fill="none" stroke="#444" stroke-width="0.5" opacity="0.5"/>
+        <g id="marsOrbit">
+            <circle cx="150" cy="0" r="8" fill="url(#marsGradient)" filter="url(#glow)">
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 0 0"
+                    to="360 0 0"
+                    dur="15s"
+                    repeatCount="indefinite"/>
+            </circle>
+        </g>
+
+        <!-- 小行星带 -->
+        <g id="asteroidBelt" opacity="0.4"></g>
+
+        <!-- 木星轨道 -->
+        <circle cx="0" cy="0" r="200" fill="none" stroke="#444" stroke-width="0.5" opacity="0.5"/>
+        <g id="jupiterOrbit">
+            <circle cx="200" cy="0" r="22" fill="url(#jupiterGradient)" filter="url(#glow)">
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 0 0"
+                    to="360 0 0"
+                    dur="25s"
+                    repeatCount="indefinite"/>
+            </circle>
+        </g>
+
+        <!-- 土星轨道 -->
+        <circle cx="0" cy="0" r="260" fill="none" stroke="#444" stroke-width="0.5" opacity="0.5"/>
+        <g id="saturnOrbit">
+            <g transform="translate(260, 0)">
+                <!-- 土星本体 -->
+                <circle r="18" fill="url(#saturnGradient)" filter="url(#glow)"/>
+                <!-- 土星环 -->
+                <ellipse rx="32" ry="8" fill="none" stroke="#d4c4a8" stroke-width="3" opacity="0.8"/>
+                <ellipse rx="38" ry="10" fill="none" stroke="#c4b498" stroke-width="1.5" opacity="0.6"/>
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 0 0"
+                    to="360 0 0"
+                    dur="35s"
+                    repeatCount="indefinite"/>
+            </g>
+        </g>
+
+        <!-- 天王星轨道 -->
+        <circle cx="0" cy="0" r="320" fill="none" stroke="#444" stroke-width="0.5" opacity="0.5"/>
+        <g id="uranusOrbit">
+            <g transform="translate(320, 0)">
+                <circle r="14" fill="url(#uranusGradient)" filter="url(#glow)"/>
+                <!-- 天王星环 -->
+                <ellipse rx="22" ry="5" fill="none" stroke="#7de3f4" stroke-width="1" opacity="0.5"/>
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 0 0"
+                    to="360 0 0"
+                    dur="50s"
+                    repeatCount="indefinite"/>
+            </g>
+        </g>
+
+        <!-- 海王星轨道 -->
+        <circle cx="0" cy="0" r="380" fill="none" stroke="#444" stroke-width="0.5" opacity="0.5"/>
+        <g id="neptuneOrbit">
+            <circle cx="380" cy="0" r="13" fill="url(#neptuneGradient)" filter="url(#glow)">
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from="0 0 0"
+                    to="360 0 0"
+                    dur="70s"
+                    repeatCount="indefinite"/>
+            </circle>
+        </g>
+    </svg>
+
+    <script>
+        // 生成星空背景
+        function createStars() {
+            const starsGroup = document.getElementById('stars');
+            const numStars = 300;
+
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                const x = (Math.random() - 0.5) * 1000;
+                const y = (Math.random() - 0.5) * 1000;
+                const r = Math.random() * 1.5 + 0.5;
+                const opacity = Math.random() * 0.8 + 0.2;
+
+                star.setAttribute("cx", x);
+                star.setAttribute("cy", y);
+                star.setAttribute("r", r);
+                star.setAttribute("fill", "white");
+                star.setAttribute("opacity", opacity);
+
+                // 添加闪烁动画
+                const animate = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+                animate.setAttribute("attributeName", "opacity");
+                animate.setAttribute("values", `${opacity};${opacity * 0.3};${opacity}`);
+                animate.setAttribute("dur", (Math.random() * 3 + 1) + "s");
+                animate.setAttribute("repeatCount", "indefinite");
+
+                star.appendChild(animate);
+                starsGroup.appendChild(star);
+            }
+        }
+
+        // 生成小行星带
+        function createAsteroidBelt() {
+            const beltGroup = document.getElementById('asteroidBelt');
+            const numAsteroids = 150;
+            const innerRadius = 170;
+            const outerRadius = 190;
+
+            for (let i = 0; i < numAsteroids; i++) {
+                const asteroid = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                const angle = (Math.random() * Math.PI * 2);
+                const distance = innerRadius + Math.random() * (outerRadius - innerRadius);
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                const r = Math.random() * 1.5 + 0.5;
+
+                asteroid.setAttribute("cx", x);
+                asteroid.setAttribute("cy", y);
+                asteroid.setAttribute("r", r);
+                asteroid.setAttribute("fill", "#666");
+
+                beltGroup.appendChild(asteroid);
+            }
+        }
+
+        // 初始化
+        createStars();
+        createAsteroidBelt();
+    </script>
+</body>
+</html>

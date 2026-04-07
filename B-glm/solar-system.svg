@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" style="background: #000;">
+  <defs>
+    <!-- 太阳渐变 -->
+    <radialGradient id="sunGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffff00"/>
+      <stop offset="70%" stop-color="#ffaa00"/>
+      <stop offset="100%" stop-color="#ff5500"/>
+    </radialGradient>
+
+    <!-- 太阳光晕 -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 星球名称 -->
+  <g font-family="Arial, sans-serif" font-size="13" font-weight="500">
+    <text x="10" y="22" fill="#ffd700">太阳 Sun</text>
+    <text x="10" y="40" fill="#c0c0c0">水星 Mercury</text>
+    <text x="10" y="58" fill="#e6c229">金星 Venus</text>
+    <text x="10" y="76" fill="#87ceeb">地球 Earth</text>
+    <text x="10" y="94" fill="#ff6b35">火星 Mars</text>
+    <text x="10" y="112" fill="#daa06d">木星 Jupiter</text>
+    <text x="10" y="130" fill="#f4d59e">土星 Saturn</text>
+    <text x="10" y="148" fill="#add8e6">天王星 Uranus</text>
+    <text x="10" y="166" fill="#4682b4">海王星 Neptune</text>
+  </g>
+
+  <!-- 星星背景 -->
+  <g fill="#fff" opacity="0.6">
+    <circle cx="50" cy="80" r="1"><animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="120" cy="200" r="1.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="700" cy="100" r="1"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="2.5s" repeatCount="indefinite"/></circle>
+    <circle cx="650" cy="300" r="1.2"><animate attributeName="opacity" values="0.4;1;0.4" dur="3.5s" repeatCount="indefinite"/></circle>
+    <circle cx="100" cy="600" r="1"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="750" cy="700" r="1.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="200" cy="700" r="0.8"><animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="500" cy="50" r="1"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="3.8s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- 太阳 -->
+  <circle cx="400" cy="400" r="40" fill="url(#sunGradient)" filter="url(#glow)">
+    <animate attributeName="r" values="40;42;40" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- 水星轨道 -->
+  <circle cx="400" cy="400" r="60" fill="none" stroke="#333" stroke-width="1" opacity="0.5"/>
+  <!-- 水星 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 400" to="360 400 400" dur="8s" repeatCount="indefinite"/>
+    <circle cx="460" cy="400" r="5" fill="#b5b5b5"/>
+  </g>
+
+  <!-- 金星轨道 -->
+  <circle cx="400" cy="400" r="85" fill="none" stroke="#333" stroke-width="1" opacity="0.5"/>
+  <!-- 金星 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 400" to="360 400 400" dur="12s" repeatCount="indefinite"/>
+    <circle cx="485" cy="400" r="8" fill="#e6c229"/>
+  </g>
+
+  <!-- 地球轨道 -->
+  <circle cx="400" cy="400" r="115" fill="none" stroke="#333" stroke-width="1" opacity="0.5"/>
+  <!-- 地球 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 400" to="360 400 400" dur="16s" repeatCount="indefinite"/>
+    <circle cx="515" cy="400" r="9" fill="#6b93d6"/>
+    <!-- 月球轨道 -->
+    <circle cx="515" cy="400" r="15" fill="none" stroke="#666" stroke-width="0.5" opacity="0.4"/>
+    <!-- 月球 -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 515 400" to="360 515 400" dur="2s" repeatCount="indefinite"/>
+      <circle cx="530" cy="400" r="2" fill="#ccc"/>
+    </g>
+  </g>
+
+  <!-- 火星轨道 -->
+  <circle cx="400" cy="400" r="150" fill="none" stroke="#333" stroke-width="1" opacity="0.5"/>
+  <!-- 火星 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 400" to="360 400 400" dur="24s" repeatCount="indefinite"/>
+    <circle cx="550" cy="400" r="7" fill="#c1440e"/>
+  </g>
+
+  <!-- 木星轨道 -->
+  <circle cx="400" cy="400" r="200" fill="none" stroke="#333" stroke-width="1" opacity="0.5"/>
+  <!-- 木星 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 400" to="360 400 400" dur="40s" repeatCount="indefinite"/>
+    <circle cx="600" cy="400" r="18" fill="#d4a875">
+      <!-- 木星条纹 -->
+      <animate attributeName="fill" values="#d4a875:#c49a65:#d4a875" dur="40s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- 土星轨道 -->
+  <circle cx="400" cy="400" r="260" fill="none" stroke="#333" stroke-width="1" opacity="0.5"/>
+  <!-- 土星 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 400" to="360 400 400" dur="60s" repeatCount="indefinite"/>
+    <circle cx="660" cy="400" r="15" fill="#e0cda8"/>
+    <!-- 土星环 -->
+    <ellipse cx="660" cy="400" rx="25" ry="5" fill="none" stroke="#b8a67a" stroke-width="3" opacity="0.7">
+      <animateTransform attributeName="transform" type="rotate" values="0 660 400;-5 660 400;0 660 400" dur="10s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- 天王星轨道 -->
+  <circle cx="400" cy="400" r="310" fill="none" stroke="#333" stroke-width="1" opacity="0.5"/>
+  <!-- 天王星 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 400" to="360 400 400" dur="80s" repeatCount="indefinite"/>
+    <circle cx="710" cy="400" r="12" fill="#93b8be"/>
+  </g>
+
+  <!-- 海王星轨道 -->
+  <circle cx="400" cy="400" r="360" fill="none" stroke="#333" stroke-width="1" opacity="0.5"/>
+  <!-- 海王星 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 400" to="360 400 400" dur="100s" repeatCount="indefinite"/>
+    <circle cx="760" cy="400" r="11" fill="#4b70dd"/>
+  </g>
+</svg>

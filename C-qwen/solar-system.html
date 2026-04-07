@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>太阳系模拟</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  svg { display: block; }
+  .label {
+    font-size: 11px;
+    fill: rgba(255,255,255,0.7);
+    pointer-events: none;
+  }
+  .title {
+    font-size: 20px;
+    fill: rgba(255,255,255,0.85);
+    letter-spacing: 4px;
+  }
+</style>
+</head>
+<body>
+
+<svg id="solar" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <!-- 太阳渐变 -->
+    <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7a1"/>
+      <stop offset="30%" stop-color="#ffe040"/>
+      <stop offset="70%" stop-color="#ff9900"/>
+      <stop offset="100%" stop-color="#ff5500"/>
+    </radialGradient>
+    <!-- 太阳光晕 -->
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(255,200,50,0.4)"/>
+      <stop offset="100%" stop-color="rgba(255,200,50,0)"/>
+    </radialGradient>
+    <!-- 各行星渐变 -->
+    <radialGradient id="mercuryGrad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#c2b280"/>
+      <stop offset="100%" stop-color="#8a7a5a"/>
+    </radialGradient>
+    <radialGradient id="venusGrad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f5deb3"/>
+      <stop offset="100%" stop-color="#d4a040"/>
+    </radialGradient>
+    <radialGradient id="earthGrad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#6db3f2"/>
+      <stop offset="50%" stop-color="#2980b9"/>
+      <stop offset="100%" stop-color="#1a5276"/>
+    </radialGradient>
+    <radialGradient id="marsGrad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#e87d4a"/>
+      <stop offset="100%" stop-color="#a0400a"/>
+    </radialGradient>
+    <radialGradient id="jupiterGrad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f0d8a8"/>
+      <stop offset="30%" stop-color="#d4a040"/>
+      <stop offset="60%" stop-color="#c88a30"/>
+      <stop offset="100%" stop-color="#a06020"/>
+    </radialGradient>
+    <radialGradient id="saturnGrad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f5e6b8"/>
+      <stop offset="100%" stop-color="#c8a840"/>
+    </radialGradient>
+    <radialGradient id="uranusGrad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#a8e6e6"/>
+      <stop offset="100%" stop-color="#40b8b8"/>
+    </radialGradient>
+    <radialGradient id="neptuneGrad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#6080f0"/>
+      <stop offset="100%" stop-color="#2040a0"/>
+    </radialGradient>
+    <!-- 土星环渐变 -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(200,170,100,0.1)"/>
+      <stop offset="20%" stop-color="rgba(210,180,110,0.6)"/>
+      <stop offset="50%" stop-color="rgba(220,190,120,0.8)"/>
+      <stop offset="80%" stop-color="rgba(210,180,110,0.6)"/>
+      <stop offset="100%" stop-color="rgba(200,170,100,0.1)"/>
+    </linearGradient>
+    <!-- 星星模板 -->
+    <g id="star">
+      <circle cx="0" cy="0" r="1" fill="white"/>
+    </g>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1000" height="1000" fill="#050510"/>
+
+  <!-- 星空背景 -->
+  <g id="stars"></g>
+
+  <!-- 标题 -->
+  <text x="500" y="35" text-anchor="middle" class="title">太 阳 系 模 拟</text>
+
+  <!-- 中心: 500,500 -->
+  <g transform="translate(500,500)">
+
+    <!-- 轨道 -->
+    <g id="orbits" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="0.8">
+      <circle r="70"/>
+      <circle r="105"/>
+      <circle r="150"/>
+      <circle r="195"/>
+      <circle r="270"/>
+      <circle r="340"/>
+      <circle r="400"/>
+      <circle r="455"/>
+    </g>
+
+    <!-- 太阳光晕 -->
+    <circle r="60" fill="url(#sunGlow)">
+      <animate attributeName="r" values="55;65;55" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 太阳 -->
+    <circle r="32" fill="url(#sunGrad)">
+      <animate attributeName="r" values="30;33;30" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <!-- 太阳外层光晕 -->
+    <circle r="45" fill="rgba(255,180,50,0.15)">
+      <animate attributeName="r" values="40;50;40" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 水星 Mercury -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/>
+      <circle cx="70" cy="0" r="4" fill="url(#mercuryGrad)"/>
+      <text x="70" y="-10" text-anchor="middle" class="label" style="font-size:9px">水星</text>
+    </g>
+
+    <!-- 金星 Venus -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/>
+      <circle cx="105" cy="0" r="7" fill="url(#venusGrad)"/>
+      <text x="105" y="-13" text-anchor="middle" class="label" style="font-size:9px">金星</text>
+    </g>
+
+    <!-- 地球 Earth -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+      <circle cx="150" cy="0" r="8" fill="url(#earthGrad)"/>
+      <text x="150" y="-14" text-anchor="middle" class="label" style="font-size:9px">地球</text>
+      <!-- 月球 -->
+      <g transform="translate(150,0)">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2s" repeatCount="indefinite"/>
+        <circle cx="16" cy="0" r="2.2" fill="#ccc"/>
+      </g>
+    </g>
+
+    <!-- 火星 Mars -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite"/>
+      <circle cx="195" cy="0" r="5.5" fill="url(#marsGrad)"/>
+      <text x="195" y="-12" text-anchor="middle" class="label" style="font-size:9px">火星</text>
+    </g>
+
+    <!-- 木星 Jupiter -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
+      <circle cx="270" cy="0" r="18" fill="url(#jupiterGrad)"/>
+      <!-- 木星条纹 -->
+      <ellipse cx="270" cy="-4" rx="16" ry="2" fill="rgba(180,120,50,0.3)"/>
+      <ellipse cx="270" cy="3" rx="17" ry="2.5" fill="rgba(200,150,70,0.25)"/>
+      <ellipse cx="270" cy="8" rx="14" ry="1.5" fill="rgba(160,100,40,0.2)"/>
+      <!-- 大红斑 -->
+      <ellipse cx="278" cy="3" rx="4" ry="2.5" fill="rgba(200,80,40,0.5)"/>
+      <text x="270" y="28" text-anchor="middle" class="label">木星</text>
+    </g>
+
+    <!-- 土星 Saturn -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="50s" repeatCount="indefinite"/>
+      <!-- 土星环 -->
+      <ellipse cx="340" cy="0" rx="30" ry="8" fill="none" stroke="url(#ringGrad)" stroke-width="4" transform="rotate(-15,340,0)"/>
+      <ellipse cx="340" cy="0" rx="26" ry="6" fill="none" stroke="rgba(210,180,110,0.3)" stroke-width="2" transform="rotate(-15,340,0)"/>
+      <circle cx="340" cy="0" r="14" fill="url(#saturnGrad)"/>
+      <text x="340" y="26" text-anchor="middle" class="label">土星</text>
+    </g>
+
+    <!-- 天王星 Uranus -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="80s" repeatCount="indefinite"/>
+      <circle cx="400" cy="0" r="10" fill="url(#uranusGrad)"/>
+      <!-- 天王星环 -->
+      <ellipse cx="400" cy="0" rx="16" ry="3" fill="none" stroke="rgba(160,220,220,0.25)" stroke-width="1.5" transform="rotate(80,400,0)"/>
+      <text x="400" y="-16" text-anchor="middle" class="label" style="font-size:9px">天王星</text>
+    </g>
+
+    <!-- 海王星 Neptune -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="110s" repeatCount="indefinite"/>
+      <circle cx="455" cy="0" r="9" fill="url(#neptuneGrad)"/>
+      <text x="455" y="-15" text-anchor="middle" class="label" style="font-size:9px">海王星</text>
+    </g>
+
+  </g>
+
+  <!-- 底部信息 -->
+  <text x="500" y="980" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-size="11" font-family="Helvetica Neue, Arial, sans-serif">
+    轨道周期非真实比例 · 仅供演示
+  </text>
+</svg>
+
+<script>
+// 生成随机星星
+const starsG = document.getElementById('stars');
+for (let i = 0; i < 300; i++) {
+  const star = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  star.setAttribute('cx', Math.random() * 1000);
+  star.setAttribute('cy', Math.random() * 1000);
+  const r = Math.random() * 1.2 + 0.3;
+  star.setAttribute('r', r);
+  const opacity = Math.random() * 0.7 + 0.3;
+  star.setAttribute('fill', `rgba(255,255,255,${opacity})`);
+
+  // 星星闪烁效果
+  const dur = (Math.random() * 3 + 2).toFixed(1);
+  const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+  anim.setAttribute('attributeName', 'opacity');
+  anim.setAttribute('values', `${opacity};${(opacity * 0.3).toFixed(2)};${opacity}`);
+  anim.setAttribute('dur', dur + 's');
+  anim.setAttribute('repeatCount', 'indefinite');
+  star.appendChild(anim);
+  starsG.appendChild(star);
+}
+</script>
+
+</body>
+</html>

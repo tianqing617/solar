@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-labelledby="title desc">
+  <title id="title">模拟太阳系动画</title>
+  <desc id="desc">使用 SVG 和 CSS 动画模拟太阳系中八大行星围绕太阳公转的效果。</desc>
+  <defs>
+    <radialGradient id="spaceGlow" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#13264a"/>
+      <stop offset="55%" stop-color="#09111f"/>
+      <stop offset="100%" stop-color="#03070d"/>
+    </radialGradient>
+    <radialGradient id="sunCore" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#fff7b0"/>
+      <stop offset="45%" stop-color="#ffb347"/>
+      <stop offset="100%" stop-color="#ff6b1a"/>
+    </radialGradient>
+    <filter id="sunBlur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="planetGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      svg {
+        background: #02050b;
+        font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+
+      .space {
+        fill: url(#spaceGlow);
+      }
+
+      .stars circle {
+        fill: #dce9ff;
+        opacity: 0.7;
+        animation: twinkle var(--twinkle) ease-in-out infinite alternate;
+        animation-delay: var(--delay);
+      }
+
+      .orbit {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.16);
+        stroke-width: 1.4;
+      }
+
+      .sun-halo {
+        fill: rgba(255, 170, 60, 0.2);
+        filter: url(#sunBlur);
+      }
+
+      .sun {
+        fill: url(#sunCore);
+        filter: url(#sunBlur);
+        animation: pulse 4s ease-in-out infinite;
+        transform-origin: 600px 600px;
+      }
+
+      .orbit-system {
+        transform-origin: 600px 600px;
+        animation: spin linear infinite;
+        animation-duration: var(--duration);
+      }
+
+      .planet {
+        filter: url(#planetGlow);
+      }
+
+      .label {
+        fill: rgba(255, 255, 255, 0.82);
+        font-size: 18px;
+        letter-spacing: 0.08em;
+      }
+
+      .title {
+        fill: rgba(255, 255, 255, 0.95);
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .subtitle {
+        fill: rgba(255, 255, 255, 0.65);
+        font-size: 20px;
+        letter-spacing: 0.08em;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes twinkle {
+        from {
+          opacity: 0.25;
+        }
+        to {
+          opacity: 0.95;
+        }
+      }
+    </style>
+  </defs>
+
+  <rect class="space" width="1200" height="1200"/>
+
+  <g class="stars">
+    <circle cx="80" cy="140" r="1.8" style="--twinkle: 3.1s; --delay: 0.3s;"/>
+    <circle cx="170" cy="960" r="2.1" style="--twinkle: 2.6s; --delay: 0.8s;"/>
+    <circle cx="220" cy="260" r="1.2" style="--twinkle: 4.4s; --delay: 1.2s;"/>
+    <circle cx="280" cy="1100" r="1.7" style="--twinkle: 3.8s; --delay: 0.5s;"/>
+    <circle cx="340" cy="90" r="2.3" style="--twinkle: 2.9s; --delay: 1.5s;"/>
+    <circle cx="420" cy="1010" r="1.4" style="--twinkle: 3.5s; --delay: 0.2s;"/>
+    <circle cx="500" cy="120" r="1.6" style="--twinkle: 4.0s; --delay: 1.9s;"/>
+    <circle cx="640" cy="80" r="2.0" style="--twinkle: 3.3s; --delay: 0.4s;"/>
+    <circle cx="760" cy="1080" r="2.2" style="--twinkle: 2.7s; --delay: 1.4s;"/>
+    <circle cx="840" cy="140" r="1.3" style="--twinkle: 4.6s; --delay: 0.9s;"/>
+    <circle cx="910" cy="1000" r="1.8" style="--twinkle: 3.4s; --delay: 0.7s;"/>
+    <circle cx="1040" cy="230" r="2.2" style="--twinkle: 2.8s; --delay: 1.7s;"/>
+    <circle cx="1110" cy="870" r="1.5" style="--twinkle: 4.2s; --delay: 0.6s;"/>
+    <circle cx="1150" cy="420" r="2.4" style="--twinkle: 2.5s; --delay: 0.1s;"/>
+    <circle cx="1080" cy="90" r="1.2" style="--twinkle: 3.9s; --delay: 1.1s;"/>
+    <circle cx="980" cy="640" r="1.7" style="--twinkle: 4.8s; --delay: 1.8s;"/>
+    <circle cx="120" cy="560" r="2.0" style="--twinkle: 2.4s; --delay: 0.5s;"/>
+    <circle cx="250" cy="720" r="1.3" style="--twinkle: 4.1s; --delay: 1.6s;"/>
+    <circle cx="730" cy="210" r="1.9" style="--twinkle: 3.2s; --delay: 0.4s;"/>
+    <circle cx="860" cy="820" r="1.4" style="--twinkle: 3.6s; --delay: 1.0s;"/>
+    <circle cx="150" cy="330" r="1.5" style="--twinkle: 2.9s; --delay: 1.3s;"/>
+    <circle cx="1030" cy="520" r="1.8" style="--twinkle: 4.3s; --delay: 0.9s;"/>
+    <circle cx="590" cy="1120" r="2.1" style="--twinkle: 2.7s; --delay: 1.5s;"/>
+    <circle cx="390" cy="870" r="1.2" style="--twinkle: 3.7s; --delay: 0.7s;"/>
+  </g>
+
+  <g>
+    <text x="600" y="84" text-anchor="middle" class="title">SOLAR SYSTEM</text>
+    <text x="600" y="116" text-anchor="middle" class="subtitle">SVG 太阳系模拟动画</text>
+  </g>
+
+  <g>
+    <circle class="orbit" cx="600" cy="600" r="110"/>
+    <circle class="orbit" cx="600" cy="600" r="160"/>
+    <circle class="orbit" cx="600" cy="600" r="220"/>
+    <circle class="orbit" cx="600" cy="600" r="290"/>
+    <circle class="orbit" cx="600" cy="600" r="370"/>
+    <circle class="orbit" cx="600" cy="600" r="450"/>
+    <circle class="orbit" cx="600" cy="600" r="520"/>
+    <circle class="orbit" cx="600" cy="600" r="570"/>
+  </g>
+
+  <circle class="sun-halo" cx="600" cy="600" r="78"/>
+  <circle class="sun" cx="600" cy="600" r="54"/>
+  <text x="600" y="608" text-anchor="middle" class="label">Sun</text>
+
+  <g class="orbit-system" style="--duration: 8s;">
+    <g transform="translate(710 600)">
+      <circle class="planet" r="7" fill="#b7b0aa"/>
+    </g>
+  </g>
+
+  <g class="orbit-system" style="--duration: 14s;">
+    <g transform="translate(760 600)">
+      <circle class="planet" r="10" fill="#e0b07b"/>
+    </g>
+  </g>
+
+  <g class="orbit-system" style="--duration: 20s;">
+    <g transform="translate(820 600)">
+      <circle class="planet" r="11" fill="#3c8ef5"/>
+      <circle r="4.5" fill="#69c27d" transform="translate(-2 2)"/>
+    </g>
+  </g>
+
+  <g class="orbit-system" style="--duration: 28s;">
+    <g transform="translate(890 600)">
+      <circle class="planet" r="9" fill="#d46245"/>
+    </g>
+  </g>
+
+  <g class="orbit-system" style="--duration: 42s;">
+    <g transform="translate(970 600)">
+      <circle class="planet" r="24" fill="#d8a562"/>
+      <circle r="18" fill="rgba(255,255,255,0.1)"/>
+    </g>
+  </g>
+
+  <g class="orbit-system" style="--duration: 58s;">
+    <g transform="translate(1050 600)">
+      <ellipse rx="24" ry="8" fill="none" stroke="#d9c08a" stroke-width="3" opacity="0.85"/>
+      <circle class="planet" r="18" fill="#d6bf8e"/>
+    </g>
+  </g>
+
+  <g class="orbit-system" style="--duration: 74s;">
+    <g transform="translate(1120 600)">
+      <circle class="planet" r="14" fill="#6bd3e7"/>
+    </g>
+  </g>
+
+  <g class="orbit-system" style="--duration: 92s;">
+    <g transform="translate(1170 600)">
+      <circle class="planet" r="14" fill="#4a7ee8"/>
+    </g>
+  </g>
+
+  <g transform="translate(72 920)">
+    <rect x="0" y="0" width="280" height="206" rx="20" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)"/>
+    <text x="28" y="38" class="label" style="font-size: 22px;">Planets</text>
+    <g class="label" style="font-size: 16px;">
+      <circle cx="28" cy="66" r="6" fill="#b7b0aa"/><text x="46" y="72">Mercury</text>
+      <circle cx="28" cy="88" r="7" fill="#e0b07b"/><text x="46" y="94">Venus</text>
+      <circle cx="28" cy="110" r="7" fill="#3c8ef5"/><text x="46" y="116">Earth</text>
+      <circle cx="28" cy="132" r="6" fill="#d46245"/><text x="46" y="138">Mars</text>
+      <circle cx="28" cy="154" r="9" fill="#d8a562"/><text x="46" y="160">Jupiter</text>
+      <circle cx="28" cy="176" r="8" fill="#d6bf8e"/><text x="46" y="182">Saturn</text>
+      <circle cx="150" cy="66" r="7" fill="#6bd3e7"/><text x="168" y="72">Uranus</text>
+      <circle cx="150" cy="88" r="7" fill="#4a7ee8"/><text x="168" y="94">Neptune</text>
+    </g>
+  </g>
+</svg>

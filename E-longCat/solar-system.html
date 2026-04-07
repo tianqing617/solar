@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG太阳系模拟动画</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+        }
+        h1 {
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff6600;
+        }
+        svg {
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(255, 102, 0, 0.3);
+        }
+        .planet {
+            transform-origin: center;
+        }
+        .orbit {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 1;
+        }
+        .sun-glow {
+            filter: url(#sun-glow);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌞 SVG太阳系模拟动画</h1>
+        <svg width="800" height="600" viewBox="-400 -300 800 600">
+            <!-- 定义滤镜效果 -->
+            <defs>
+                <!-- 太阳发光效果 -->
+                <filter id="sun-glow">
+                    <feGaussianBlur stdDeviation="10" result="coloredBlur"/>
+                    <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+
+                <!-- 行星阴影效果 -->
+                <filter id="planet-shadow">
+                    <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+                    <feOffset dx="2" dy="2" result="offsetblur"/>
+                    <feFlood flood-color="rgba(0,0,0,0.5)"/>
+                    <feComposite in2="offsetblur" operator="in"/>
+                    <feMerge>
+                        <feMergeNode/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+
+            <!-- 太阳 -->
+            <g class="sun-glow">
+                <circle cx="0" cy="0" r="30" fill="url(#sun-gradient)"/>
+                <defs>
+                    <radialGradient id="sun-gradient" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                        <stop offset="30%" style="stop-color:#ffffcc;stop-opacity:1" />
+                        <stop offset="70%" style="stop-color:#ffcc00;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ff6600;stop-opacity:1" />
+                    </radialGradient>
+                </defs>
+                <!-- 太阳光晕 -->
+                <circle cx="0" cy="0" r="40" fill="none" stroke="#ff6600" stroke-width="2" opacity="0.3">
+                    <animate attributeName="r" values="40;50;40" dur="3s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.3;0.1;0.3" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="0" cy="0" r="50" fill="none" stroke="#ffcc00" stroke-width="1" opacity="0.2">
+                    <animate attributeName="r" values="50;60;50" dur="4s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.2;0.05;0.2" dur="4s" repeatCount="indefinite"/>
+                </circle>
+            </g>
+
+            <!-- 水星轨道 -->
+            <circle class="orbit" cx="0" cy="0" r="60"/>
+            <!-- 水星 -->
+            <g class="planet">
+                <circle cx="60" cy="0" r="4" fill="#a0522d" filter="url(#planet-shadow)">
+                    <animateMotion dur="8s" repeatCount="indefinite">
+                        <mpath xlink:href="#mercury-orbit"/>
+                    </animateMotion>
+                </circle>
+            </g>
+            <path id="mercury-orbit" d="M 0 0 m -60 0 a 60 60 0 1 0 120 0 a 60 60 0 1 0 -120 0" fill="none"/>
+
+            <!-- 金星轨道 -->
+            <circle class="orbit" cx="0" cy="0" r="90"/>
+            <!-- 金星 -->
+            <g class="planet">
+                <circle cx="90" cy="0" r="6" fill="#deb887" filter="url(#planet-shadow)">
+                    <animateMotion dur="12s" repeatCount="indefinite">
+                        <mpath xlink:href="#venus-orbit"/>
+                    </animateMotion>
+                </circle>
+            </g>
+            <path id="venus-orbit" d="M 0 0 m -90 0 a 90 90 0 1 0 180 0 a 90 90 0 1 0 -180 0" fill="none"/>
+
+            <!-- 地球轨道 -->
+            <circle class="orbit" cx="0" cy="0" r="120"/>
+            <!-- 地球 -->
+            <g class="planet">
+                <circle cx="120" cy="0" r="7" fill="#4169e1" filter="url(#planet-shadow)">
+                    <animateMotion dur="20s" repeatCount="indefinite">
+                        <mpath xlink:href="#earth-orbit"/>
+                    </animateMotion>
+                </circle>
+            </g>
+            <path id="earth-orbit" d="M 0 0 m -120 0 a 120 120 0 1 0 240 0 a 120 120 0 1 0 -240 0" fill="none"/>
+
+            <!-- 火星轨道 -->
+            <circle class="orbit" cx="0" cy="0" r="150"/>
+            <!-- 火星 -->
+            <g class="planet">
+                <circle cx="150" cy="0" r="5" fill="#cd5c5c" filter="url(#planet-shadow)">
+                    <animateMotion dur="30s" repeatCount="indefinite">
+                        <mpath xlink:href="#mars-orbit"/>
+                    </animateMotion>
+                </circle>
+            </g>
+            <path id="mars-orbit" d="M 0 0 m -150 0 a 150 150 0 1 0 300 0 a 150 150 0 1 0 -300 0" fill="none"/>
+
+            <!-- 木星轨道 -->
+            <circle class="orbit" cx="0" cy="0" r="180"/>
+            <!-- 木星 -->
+            <g class="planet">
+                <circle cx="180" cy="0" r="15" fill="#d2691e" filter="url(#planet-shadow)">
+                    <animateMotion dur="40s" repeatCount="indefinite">
+                        <mpath xlink:href="#jupiter-orbit"/>
+                    </animateMotion>
+                </circle>
+            </g>
+            <path id="jupiter-orbit" d="M 0 0 m -180 0 a 180 180 0 1 0 360 0 a 180 180 0 1 0 -360 0" fill="none"/>
+
+            <!-- 土星轨道 -->
+            <circle class="orbit" cx="0" cy="0" r="210"/>
+            <!-- 土星 -->
+            <g class="planet">
+                <circle cx="210" cy="0" r="12" fill="#f4a460" filter="url(#planet-shadow)">
+                    <animateMotion dur="50s" repeatCount="indefinite">
+                        <mpath xlink:href="#saturn-orbit"/>
+                    </animateMotion>
+                </circle>
+                <!-- 土星环 -->
+                <ellipse cx="210" cy="0" rx="18" ry="3" fill="none" stroke="#d2691e" stroke-width="2" opacity="0.7">
+                    <animateMotion dur="50s" repeatCount="indefinite">
+                        <mpath xlink:href="#saturn-orbit"/>
+                    </animateMotion>
+                </ellipse>
+            </g>
+            <path id="saturn-orbit" d="M 0 0 m -210 0 a 210 210 0 1 0 420 0 a 210 210 0 1 0 -420 0" fill="none"/>
+
+            <!-- 天王星轨道 -->
+            <circle class="orbit" cx="0" cy="0" r="240"/>
+            <!-- 天王星 -->
+            <g class="planet">
+                <circle cx="240" cy="0" r="9" fill="#4fd0e3" filter="url(#planet-shadow)">
+                    <animateMotion dur="60s" repeatCount="indefinite">
+                        <mpath xlink:href="#uranus-orbit"/>
+                    </animateMotion>
+                </circle>
+            </g>
+            <path id="uranus-orbit" d="M 0 0 m -240 0 a 240 240 0 1 0 480 0 a 240 240 0 1 0 -480 0" fill="none"/>
+
+            <!-- 海王星轨道 -->
+            <circle class="orbit" cx="0" cy="0" r="270"/>
+            <!-- 海王星 -->
+            <g class="planet">
+                <circle cx="270" cy="0" r="8" fill="#4b70dd" filter="url(#planet-shadow)">
+                    <animateMotion dur="70s" repeatCount="indefinite">
+                        <mpath xlink:href="#neptune-orbit"/>
+                    </animateMotion>
+                </circle>
+            </g>
+            <path id="neptune-orbit" d="M 0 0 m -270 0 a 270 270 0 1 0 540 0 a 270 270 0 1 0 -540 0" fill="none"/>
+
+            <!-- 添加星星背景 -->
+            <g opacity="0.8">
+                <circle cx="100" cy="100" r="1" fill="white"/>
+                <circle cx="-150" cy="50" r="1.5" fill="white"/>
+                <circle cx="200" cy="-100" r="1" fill="white"/>
+                <circle cx="-250" cy="-150" r="2" fill="white"/>
+                <circle cx="300" cy="150" r="1" fill="white"/>
+                <circle cx="-300" cy="-50" r="1.5" fill="white"/>
+                <circle cx="50" cy="-200" r="1" fill="white"/>
+                <circle cx="-200" cy="200" r="2" fill="white"/>
+                <circle cx="350" cy="-150" r="1.5" fill="white"/>
+                <circle cx="-350" cy="100" r="1" fill="white"/>
+            </g>
+        </svg>
+    </div>
+
+    <script>
+        // 为星星添加闪烁效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const stars = document.querySelectorAll('g[opacity="0.8"] circle');
+            stars.forEach((star, index) => {
+                const duration = 2 + Math.random() * 3;
+                const delay = Math.random() * 2;
+
+                star.setAttribute('opacity', '0.3');
+
+                const animate = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+                animate.setAttribute('attributeName', 'opacity');
+                animate.setAttribute('values', '0.3;0.8;0.3');
+                animate.setAttribute('dur', duration + 's');
+                animate.setAttribute('begin', delay + 's');
+                animate.setAttribute('repeatCount', 'indefinite');
+
+                star.appendChild(animate);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Solar System</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #050510;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+        }
+
+        svg {
+            width: 90vmin;
+            height: 90vmin;
+            background: radial-gradient(circle, #0a0a20 0%, #050510 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .sun {
+            fill: url(#sunGradient);
+            filter: drop-shadow(0 0 15px #ffaa00);
+        }
+
+        .orbit {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.15);
+            stroke-width: 1;
+            stroke-dasharray: 2 4;
+        }
+
+        .planet {
+            cursor: pointer;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .planet-container {
+            transform-origin: 400px 400px;
+            animation: rotate infinite linear;
+        }
+
+        /* Planets specific durations */
+        .mercury-container { animation-duration: 4s; }
+        .venus-container   { animation-duration: 10s; }
+        .earth-container   { animation-duration: 16s; }
+        .mars-container    { animation-duration: 30s; }
+        .jupiter-container { animation-duration: 60s; }
+        .saturn-container  { animation-duration: 110s; }
+        .uranus-container  { animation-duration: 180s; }
+        .neptune-container { animation-duration: 250s; }
+
+        .star {
+            fill: white;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <radialGradient id="sunGradient">
+                <stop offset="0%" stop-color="#fff700" />
+                <stop offset="50%" stop-color="#ffaa00" />
+                <stop offset="100%" stop-color="#ff6600" />
+            </radialGradient>
+            
+            <radialGradient id="mercuryGradient">
+                <stop offset="0%" stop-color="#a5a5a5" />
+                <stop offset="100%" stop-color="#555555" />
+            </radialGradient>
+            
+            <radialGradient id="venusGradient">
+                <stop offset="0%" stop-color="#fff2b2" />
+                <stop offset="100%" stop-color="#e3bb76" />
+            </radialGradient>
+            
+            <radialGradient id="earthGradient">
+                <stop offset="0%" stop-color="#4fccff" />
+                <stop offset="100%" stop-color="#2a6fa8" />
+            </radialGradient>
+            
+            <radialGradient id="marsGradient">
+                <stop offset="0%" stop-color="#ff8d6d" />
+                <stop offset="100%" stop-color="#c1440e" />
+            </radialGradient>
+            
+            <radialGradient id="jupiterGradient">
+                <stop offset="0%" stop-color="#d39c7e" />
+                <stop offset="100%" stop-color="#a86432" />
+            </radialGradient>
+            
+            <radialGradient id="saturnGradient">
+                <stop offset="0%" stop-color="#f0e2af" />
+                <stop offset="100%" stop-color="#c5a059" />
+            </radialGradient>
+            
+            <radialGradient id="uranusGradient">
+                <stop offset="0%" stop-color="#b8eaff" />
+                <stop offset="100%" stop-color="#67b2d1" />
+            </radialGradient>
+            
+            <radialGradient id="neptuneGradient">
+                <stop offset="0%" stop-color="#5a7fff" />
+                <stop offset="100%" stop-color="#1e3bb3" />
+            </radialGradient>
+        </defs>
+
+        <!-- Star field -->
+        <g id="stars"></g>
+
+        <!-- Orbits -->
+        <circle class="orbit" cx="400" cy="400" r="50" />
+        <circle class="orbit" cx="400" cy="400" r="80" />
+        <circle class="orbit" cx="400" cy="400" r="115" />
+        <circle class="orbit" cx="400" cy="400" r="150" />
+        <circle class="orbit" cx="400" cy="400" r="210" />
+        <circle class="orbit" cx="400" cy="400" r="270" />
+        <circle class="orbit" cx="400" cy="400" r="320" />
+        <circle class="orbit" cx="400" cy="400" r="370" />
+
+        <!-- Sun -->
+        <circle class="sun" cx="400" cy="400" r="30" />
+
+        <!-- Planets -->
+        <g class="planet-container mercury-container">
+            <circle class="planet" cx="450" cy="400" r="4" fill="url(#mercuryGradient)" />
+        </g>
+        
+        <g class="planet-container venus-container">
+            <circle class="planet" cx="480" cy="400" r="8" fill="url(#venusGradient)" />
+        </g>
+        
+        <g class="planet-container earth-container">
+            <circle class="planet" cx="515" cy="400" r="8.5" fill="url(#earthGradient)" />
+        </g>
+        
+        <g class="planet-container mars-container">
+            <circle class="planet" cx="550" cy="400" r="6" fill="url(#marsGradient)" />
+        </g>
+        
+        <g class="planet-container jupiter-container">
+            <circle class="planet" cx="610" cy="400" r="18" fill="url(#jupiterGradient)" />
+        </g>
+        
+        <g class="planet-container saturn-container">
+            <circle class="planet" cx="670" cy="400" r="15" fill="url(#saturnGradient)" />
+            <!-- Ring for Saturn -->
+            <ellipse cx="670" cy="400" rx="25" ry="8" fill="none" stroke="#f0e2af" stroke-width="2" opacity="0.6" />
+        </g>
+        
+        <g class="planet-container uranus-container">
+            <circle class="planet" cx="720" cy="400" r="10" fill="url(#uranusGradient)" />
+        </g>
+        
+        <g class="planet-container neptune-container">
+            <circle class="planet" cx="770" cy="400" r="10" fill="url(#neptuneGradient)" />
+        </g>
+
+    </svg>
+
+    <script>
+        // Generate random stars
+        const starGroup = document.getElementById('stars');
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            const x = Math.random() * 800;
+            const y = Math.random() * 800;
+            const r = Math.random() * 1.5;
+            star.setAttribute("cx", x);
+            star.setAttribute("cy", y);
+            star.setAttribute("r", r);
+            star.setAttribute("class", "star");
+            star.style.opacity = Math.random();
+            starGroup.appendChild(star);
+        }
+    </script>
+</body>
+</html>
