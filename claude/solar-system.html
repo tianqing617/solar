@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>太阳系模拟</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000010;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Arial', sans-serif;
+      color: #aaa;
+    }
+    h1 {
+      font-size: 1.2rem;
+      letter-spacing: 0.3em;
+      color: #ddd;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    svg {
+      width: min(95vw, 95vh);
+      height: min(95vw, 95vh);
+      max-width: 800px;
+      max-height: 800px;
+    }
+
+    /* Orbit animations */
+    .mercury-orbit  { animation: orbit 2.4s linear infinite; }
+    .venus-orbit    { animation: orbit 6.1s linear infinite; }
+    .earth-orbit    { animation: orbit 10s linear infinite; }
+    .mars-orbit     { animation: orbit 18.8s linear infinite; }
+    .jupiter-orbit  { animation: orbit 118.6s linear infinite; }
+    .saturn-orbit   { animation: orbit 294.6s linear infinite; }
+    .uranus-orbit   { animation: orbit 840s linear infinite; }
+    .neptune-orbit  { animation: orbit 1648s linear infinite; }
+
+    @keyframes orbit {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Sun pulse */
+    .sun-glow {
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; r: 34; }
+      50%       { opacity: 0.7; r: 38; }
+    }
+
+    /* Saturn ring tilt */
+    .saturn-rings {
+      animation: ring-tilt 294.6s linear infinite;
+    }
+
+    /* Star twinkle */
+    .star {
+      animation: twinkle var(--d, 3s) ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50%       { opacity: 1; }
+    }
+
+    /* Earth moon */
+    .moon-orbit {
+      animation: orbit 2.7s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <h1>太阳系模拟</h1>
+  <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Sun radial gradient -->
+      <radialGradient id="sun-grad" cx="50%" cy="40%" r="60%">
+        <stop offset="0%"   stop-color="#fff7a1"/>
+        <stop offset="40%"  stop-color="#ffcc00"/>
+        <stop offset="100%" stop-color="#ff6600" stop-opacity="0.9"/>
+      </radialGradient>
+
+      <!-- Planet gradients -->
+      <radialGradient id="mercury-grad" cx="40%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#c0b8b0"/>
+        <stop offset="100%" stop-color="#6b6560"/>
+      </radialGradient>
+      <radialGradient id="venus-grad" cx="40%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#ffe4a0"/>
+        <stop offset="100%" stop-color="#c8820a"/>
+      </radialGradient>
+      <radialGradient id="earth-grad" cx="35%" cy="30%" r="65%">
+        <stop offset="0%"   stop-color="#c8f0ff"/>
+        <stop offset="30%"  stop-color="#4499dd"/>
+        <stop offset="70%"  stop-color="#22aa44"/>
+        <stop offset="100%" stop-color="#116622"/>
+      </radialGradient>
+      <radialGradient id="moon-grad" cx="40%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#ddddd0"/>
+        <stop offset="100%" stop-color="#888880"/>
+      </radialGradient>
+      <radialGradient id="mars-grad" cx="40%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#ff9966"/>
+        <stop offset="100%" stop-color="#aa3311"/>
+      </radialGradient>
+      <radialGradient id="jupiter-grad" cx="40%" cy="35%" r="60%">
+        <stop offset="0%"   stop-color="#ffeedd"/>
+        <stop offset="35%"  stop-color="#ddaa77"/>
+        <stop offset="60%"  stop-color="#cc8855"/>
+        <stop offset="85%"  stop-color="#eedd99"/>
+        <stop offset="100%" stop-color="#aa7744"/>
+      </radialGradient>
+      <radialGradient id="saturn-grad" cx="40%" cy="35%" r="60%">
+        <stop offset="0%"   stop-color="#fff0cc"/>
+        <stop offset="50%"  stop-color="#ddbb77"/>
+        <stop offset="100%" stop-color="#aa8844"/>
+      </radialGradient>
+      <radialGradient id="uranus-grad" cx="40%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#ccffff"/>
+        <stop offset="100%" stop-color="#4499bb"/>
+      </radialGradient>
+      <radialGradient id="neptune-grad" cx="40%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#9999ff"/>
+        <stop offset="100%" stop-color="#2233aa"/>
+      </radialGradient>
+
+      <!-- Sun corona glow -->
+      <radialGradient id="corona" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"   stop-color="#ffcc00" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
+      </radialGradient>
+
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="sun-glow-filter">
+        <feGaussianBlur stdDeviation="8" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- ===== STARS ===== -->
+    <g opacity="0.9">
+      <!-- scattered stars with varying twinkle durations via inline style -->
+      <circle class="star" cx="30"  cy="50"  r="0.8" fill="white" style="--d:2.1s"/>
+      <circle class="star" cx="80"  cy="20"  r="1.2" fill="white" style="--d:3.4s"/>
+      <circle class="star" cx="120" cy="70"  r="0.6" fill="white" style="--d:1.8s"/>
+      <circle class="star" cx="170" cy="30"  r="1.0" fill="white" style="--d:4.2s"/>
+      <circle class="star" cx="200" cy="90"  r="0.7" fill="white" style="--d:2.7s"/>
+      <circle class="star" cx="250" cy="15"  r="1.1" fill="white" style="--d:3.1s"/>
+      <circle class="star" cx="310" cy="55"  r="0.9" fill="white" style="--d:1.5s"/>
+      <circle class="star" cx="360" cy="10"  r="0.8" fill="white" style="--d:2.9s"/>
+      <circle class="star" cx="420" cy="40"  r="1.3" fill="white" style="--d:3.7s"/>
+      <circle class="star" cx="470" cy="20"  r="0.6" fill="white" style="--d:2.2s"/>
+      <circle class="star" cx="530" cy="65"  r="1.0" fill="white" style="--d:4.5s"/>
+      <circle class="star" cx="590" cy="35"  r="0.7" fill="white" style="--d:1.9s"/>
+      <circle class="star" cx="640" cy="80"  r="1.2" fill="white" style="--d:3.3s"/>
+      <circle class="star" cx="700" cy="25"  r="0.9" fill="white" style="--d:2.6s"/>
+      <circle class="star" cx="750" cy="55"  r="0.8" fill="white" style="--d:4.1s"/>
+      <circle class="star" cx="20"  cy="160" r="1.1" fill="white" style="--d:2.8s"/>
+      <circle class="star" cx="60"  cy="200" r="0.7" fill="white" style="--d:3.6s"/>
+      <circle class="star" cx="100" cy="140" r="1.0" fill="white" style="--d:1.7s"/>
+      <circle class="star" cx="760" cy="150" r="0.8" fill="white" style="--d:2.4s"/>
+      <circle class="star" cx="790" cy="200" r="1.2" fill="white" style="--d:3.9s"/>
+      <circle class="star" cx="740" cy="250" r="0.6" fill="white" style="--d:2.0s"/>
+      <circle class="star" cx="780" cy="310" r="1.0" fill="white" style="--d:4.3s"/>
+      <circle class="star" cx="25"  cy="350" r="0.9" fill="white" style="--d:1.6s"/>
+      <circle class="star" cx="15"  cy="450" r="1.1" fill="white" style="--d:3.2s"/>
+      <circle class="star" cx="790" cy="420" r="0.7" fill="white" style="--d:2.5s"/>
+      <circle class="star" cx="770" cy="500" r="1.3" fill="white" style="--d:4.0s"/>
+      <circle class="star" cx="30"  cy="550" r="0.8" fill="white" style="--d:1.4s"/>
+      <circle class="star" cx="780" cy="600" r="1.0" fill="white" style="--d:3.5s"/>
+      <circle class="star" cx="50"  cy="640" r="0.9" fill="white" style="--d:2.3s"/>
+      <circle class="star" cx="750" cy="680" r="0.7" fill="white" style="--d:4.4s"/>
+      <circle class="star" cx="100" cy="720" r="1.2" fill="white" style="--d:1.8s"/>
+      <circle class="star" cx="200" cy="770" r="0.8" fill="white" style="--d:2.7s"/>
+      <circle class="star" cx="300" cy="790" r="1.0" fill="white" style="--d:3.8s"/>
+      <circle class="star" cx="450" cy="780" r="0.7" fill="white" style="--d:2.1s"/>
+      <circle class="star" cx="600" cy="760" r="1.1" fill="white" style="--d:4.2s"/>
+      <circle class="star" cx="700" cy="790" r="0.6" fill="white" style="--d:1.9s"/>
+      <!-- interior stars (won't be blocked by planets much) -->
+      <circle class="star" cx="150" cy="650" r="0.8" fill="white" style="--d:3.0s"/>
+      <circle class="star" cx="650" cy="150" r="0.9" fill="white" style="--d:2.5s"/>
+      <circle class="star" cx="650" cy="650" r="0.7" fill="white" style="--d:4.0s"/>
+      <circle class="star" cx="150" cy="150" r="1.0" fill="white" style="--d:1.6s"/>
+    </g>
+
+    <!-- ===== CENTER (400,400) ===== -->
+
+    <!-- Orbit paths -->
+    <g fill="none" opacity="0.2">
+      <circle cx="400" cy="400" r="55"  stroke="#aaa" stroke-width="0.5" stroke-dasharray="3,3"/><!-- Mercury -->
+      <circle cx="400" cy="400" r="88"  stroke="#aaa" stroke-width="0.5" stroke-dasharray="3,3"/><!-- Venus -->
+      <circle cx="400" cy="400" r="125" stroke="#aaa" stroke-width="0.5" stroke-dasharray="3,3"/><!-- Earth -->
+      <circle cx="400" cy="400" r="165" stroke="#aaa" stroke-width="0.5" stroke-dasharray="3,3"/><!-- Mars -->
+      <circle cx="400" cy="400" r="222" stroke="#aaa" stroke-width="0.5" stroke-dasharray="3,3"/><!-- Jupiter -->
+      <circle cx="400" cy="400" r="275" stroke="#aaa" stroke-width="0.5" stroke-dasharray="3,3"/><!-- Saturn -->
+      <circle cx="400" cy="400" r="325" stroke="#aaa" stroke-width="0.5" stroke-dasharray="3,3"/><!-- Uranus -->
+      <circle cx="400" cy="400" r="375" stroke="#aaa" stroke-width="0.5" stroke-dasharray="3,3"/><!-- Neptune -->
+    </g>
+
+    <!-- Sun corona -->
+    <circle cx="400" cy="400" r="75" fill="url(#corona)"/>
+
+    <!-- Sun glow pulse -->
+    <circle class="sun-glow" cx="400" cy="400" r="34" fill="url(#corona)" filter="url(#sun-glow-filter)"/>
+
+    <!-- Sun -->
+    <circle cx="400" cy="400" r="28" fill="url(#sun-grad)" filter="url(#sun-glow-filter)"/>
+
+    <!-- ===== MERCURY ===== -->
+    <g transform="translate(400,400)">
+      <g class="mercury-orbit">
+        <g transform="translate(55,0)">
+          <circle r="4" fill="url(#mercury-grad)" filter="url(#glow)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== VENUS ===== -->
+    <g transform="translate(400,400)">
+      <g class="venus-orbit" style="animation-delay:-2s">
+        <g transform="translate(88,0)">
+          <circle r="6" fill="url(#venus-grad)" filter="url(#glow)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== EARTH + MOON ===== -->
+    <g transform="translate(400,400)">
+      <g class="earth-orbit" style="animation-delay:-4s">
+        <g transform="translate(125,0)">
+          <!-- Moon orbit around Earth -->
+          <g class="moon-orbit" style="animation-delay:-1s">
+            <circle cx="12" cy="0" r="2" fill="url(#moon-grad)" opacity="0.9"/>
+          </g>
+          <!-- Earth -->
+          <circle r="7.5" fill="url(#earth-grad)" filter="url(#glow)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== MARS ===== -->
+    <g transform="translate(400,400)">
+      <g class="mars-orbit" style="animation-delay:-6s">
+        <g transform="translate(165,0)">
+          <circle r="5.5" fill="url(#mars-grad)" filter="url(#glow)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== JUPITER ===== -->
+    <g transform="translate(400,400)">
+      <g class="jupiter-orbit" style="animation-delay:-20s">
+        <g transform="translate(222,0)">
+          <circle r="16" fill="url(#jupiter-grad)" filter="url(#glow)"/>
+          <!-- Jupiter bands (decorative horizontal lines) -->
+          <line x1="-16" y1="-4" x2="16" y2="-4" stroke="#aa7744" stroke-width="1.5" stroke-opacity="0.4"/>
+          <line x1="-16" y1="0"  x2="16" y2="0"  stroke="#cc9966" stroke-width="2"   stroke-opacity="0.3"/>
+          <line x1="-16" y1="5"  x2="16" y2="5"  stroke="#aa7744" stroke-width="1.5" stroke-opacity="0.4"/>
+          <!-- Great Red Spot -->
+          <ellipse cx="5" cy="3" rx="4" ry="2.5" fill="#cc4422" opacity="0.5"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== SATURN ===== -->
+    <g transform="translate(400,400)">
+      <g class="saturn-orbit" style="animation-delay:-40s">
+        <g transform="translate(275,0)">
+          <!-- Ring back half -->
+          <ellipse rx="24" ry="8" fill="none" stroke="#c8a860" stroke-width="4" stroke-opacity="0.45" clip-path="url(#ring-back)"/>
+          <!-- Saturn body -->
+          <circle r="13" fill="url(#saturn-grad)" filter="url(#glow)"/>
+          <!-- Ring front half -->
+          <ellipse rx="24" ry="8" fill="none" stroke="#c8a860" stroke-width="4" stroke-opacity="0.7"
+                   stroke-dasharray="75.4,75.4" stroke-dashoffset="37.7"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== URANUS ===== -->
+    <g transform="translate(400,400)">
+      <g class="uranus-orbit" style="animation-delay:-80s">
+        <g transform="translate(325,0)">
+          <!-- Uranus ring (tilted ~98 deg — shown as nearly vertical ellipse) -->
+          <ellipse rx="4" ry="17" fill="none" stroke="#88ccdd" stroke-width="1.5" stroke-opacity="0.5"/>
+          <circle r="10" fill="url(#uranus-grad)" filter="url(#glow)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== NEPTUNE ===== -->
+    <g transform="translate(400,400)">
+      <g class="neptune-orbit" style="animation-delay:-120s">
+        <g transform="translate(375,0)">
+          <circle r="9.5" fill="url(#neptune-grad)" filter="url(#glow)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== LABELS ===== -->
+    <g font-size="9" fill="#888" font-family="Arial, sans-serif">
+      <!-- Static labels at fixed positions near orbits -->
+      <text x="455" y="398">水星</text>
+      <text x="488" y="398">金星</text>
+      <text x="525" y="396">地球</text>
+      <text x="565" y="396">火星</text>
+      <text x="622" y="396">木星</text>
+      <text x="675" y="396">土星</text>
+      <text x="725" y="396">天王星</text>
+      <text x="775" y="396">海王星</text>
+    </g>
+
+    <!-- Speed note -->
+    <text x="400" y="790" font-size="10" fill="#555" font-family="Arial" text-anchor="middle">
+      轨道周期按比例加速 · 水星=2.4s · 地球=10s · 海王星=1648s
+    </text>
+  </svg>
+</body>
+</html>
