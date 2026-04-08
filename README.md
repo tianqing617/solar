@@ -5,6 +5,7 @@
 
 ### 完成
 
+Claude
 Gemini、MinMax
 GPT、GLM
 Qwen
